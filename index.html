@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>FUTVORA</title>
+<meta name="description" content="Günün futbol haberleri ve oyunun ötesindeki hikâyeler.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0D10">
+<meta name="apple-mobile-web-app-title" content="FUTVORA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/ikon-180.png">
+<link rel="icon" href="img/ikon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{--k:#0B0D10;--au:#C9A55C;--w:#F5F5F5;--m:#565C66;--l:#C3C6CB;--g:#73561A;--b:'Barlow Condensed','Arial Narrow',sans-serif;--px:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--w);color:var(--k);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}img{display:block}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1D5FD1;outline-offset:3px}
+.dev{font:italic 800 60px/1 var(--b);text-transform:uppercase}
+.dug{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;background:var(--k);color:var(--w);font-weight:700}
+.koyu{background:var(--k);color:var(--w)}.koyu .dug{background:var(--au);color:var(--k)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.ust{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;padding:12px var(--px)}
+.ust img{width:clamp(158px,15vw,202px);height:auto}
+.ust nav{display:flex;gap:28px;font-weight:600}.ust nav a{padding:10px 0;border-bottom:3px solid transparent}.ust nav a[aria-current]{border-color:var(--au);text-decoration:none}
+.tk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.nokta{flex:none;width:20px;height:20px;border-radius:50%}
+.alt{position:fixed;z-index:5;inset:auto 0 0;display:none;grid-template-columns:repeat(3,1fr);background:var(--w);border-top:1px solid var(--l);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.alt a{display:grid;justify-items:center;gap:2px;padding:5px 0;font-size:13px;font-weight:600;color:var(--m)}.alt a[aria-current]{color:var(--k)}
+.alt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media(max-width:720px){.ust nav{display:none}.alt{display:grid}}
+</style>
+<header class="koyu ust">
+<a href="#bugun" aria-label="FUTVORA ana sayfa"><img src="img/logo.png" alt="FUTVORA, Oyunun Ötesinde" width="597" height="148"></a>
+<nav aria-label="Ana menü"><a href="#bugun">Bugün</a><a href="#hikayeler">Hikâyeler</a><a href="#takimim">Takımım</a></nav>
+<a class="tk" href="#takimim"><span class="nokta" id="tkn"></span><span id="tka">Takımını seç</span></a>
+</header>
+<main id="sayfa" tabindex="-1" style="outline:0"><p style="padding:80px var(--px)">Yükleniyor…</p></main>
+<style>
+.kapak{position:relative;overflow:hidden;background:var(--au);padding:clamp(40px,6.2vw,90px) var(--px) clamp(26px,3.5vw,48px)}
+.kapak h1{font:italic 800 clamp(90px,24vw,360px)/.88 var(--b);letter-spacing:-.02em;text-transform:uppercase}
+.kapak>img{position:absolute;right:1.5%;bottom:7%;width:33%;max-width:480px;filter:drop-shadow(0 30px 30px rgba(50,34,4,.45))}
+.kalt{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 48px;margin-top:clamp(28px,4vw,56px)}
+.kalt p{flex:0 1 540px;font:600 clamp(23px,2.2vw,31px)/1.2 var(--b)}
+.bol{padding:clamp(40px,6vw,84px) var(--px)}
+.iki{display:flex;flex-wrap:wrap;gap:28px 80px}.iki>:first-child{flex:1 1 260px;max-width:420px}.iki>:last-child{flex:999 1 min(560px,100%);border-top:3px solid var(--k)}
+.iki .dev{font-size:clamp(64px,7.2vw,104px)}
+.hb{display:grid;grid-template-columns:clamp(52px,6vw,76px) minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--l)}
+.hb time{font:600 20px/1.3 var(--b);color:var(--g)}.hb b{display:block;font:700 clamp(27px,2.8vw,40px)/1.1 var(--b)}.hb i{font-style:normal;font-size:14px;color:var(--m)}
+.gun{margin:26px 0 0;font:700 24px/1.2 var(--b);color:var(--m)}
+.bos{padding:26px 0;font:600 26px/1.25 var(--b)}
+.hk{display:flex;flex-wrap:wrap;align-items:stretch}.hk>img{flex:1 1 min(420px,100%);height:clamp(320px,52vw,700px);object-fit:cover;object-position:50% 25%}
+.hk>div{flex:1 1 min(460px,100%);padding:clamp(36px,5vw,72px) var(--px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.hk h2{font:italic 800 clamp(56px,7.6vw,112px)/.98 var(--b);text-transform:uppercase}.hk p{max-width:46ch;font-size:18px;color:#DADDE2}
+.kart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:40px 48px}
+.kart img{width:100%;aspect-ratio:16/9;object-fit:cover}.kart img[src*=trophy]{object-position:50% 14%}.kart b{display:block;margin:18px 0 8px;font:italic 800 clamp(42px,4.4vw,64px)/1 var(--b);text-transform:uppercase}
+.yz .bas{background:var(--au);padding:clamp(32px,5vw,72px) var(--px) clamp(26px,4vw,52px)}.yz h1{font:italic 800 clamp(56px,10.5vw,150px)/.99 var(--b);text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+.yz .sp{margin-top:22px;max-width:680px;font:600 clamp(23px,2.2vw,31px)/1.22 var(--b)}.yz .ta{margin-top:18px;font-weight:600;font-size:15px}
+.gv{max-width:760px}.gv p{font-size:clamp(17px,1.4vw,19px);line-height:1.7;margin-bottom:22px}.gv h2{margin:40px 0 12px;font:700 clamp(32px,3vw,42px)/1.08 var(--b)}
+.gv>img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 30px}
+.ky{margin-top:36px;padding-top:16px;border-top:3px solid var(--k);font-size:15px}.ky a{display:inline-block;padding:6px 18px 6px 0;text-decoration:underline;text-underline-offset:4px;color:var(--g);font-weight:600}
+.buyuk{font:italic 800 clamp(150px,24vw,330px)/.8 var(--b);letter-spacing:-.03em;color:var(--au)}
+.sr{list-style:none;margin:0;padding:0;border-top:1px solid #6B5526}.sr li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid #3A3F49}
+.sr b{font:700 27px/1.1 var(--b)}.sr small{display:block;font-size:14px;color:#B4B9C2}.sr svg{width:28px;height:28px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(140px,22%),1fr));gap:20px 16px;margin-top:36px}
+.tl button{padding:0;border:0;background:none;text-align:left}.tl i{position:relative;display:block;height:clamp(84px,11vw,150px);box-shadow:0 0 0 1px rgba(11,13,16,.35)}.tl [aria-pressed=true] i{box-shadow:0 0 0 5px var(--k)}
+.tl [aria-pressed=true] i::after{content:"";position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--k) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M10.500 18.500l5 5 10-11' stroke='%23F5F5F5' stroke-width='3.500' fill='none'/%3E%3C/svg%3E")}
+.tl b{display:block;margin-top:12px;font:700 25px/1.1 var(--b)}
+.ayk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:30px var(--px);font-size:15px;color:#DADDE2}.ayk span{flex:1 1 160px}.ayk a{padding:10px 0}@media(max-width:720px){.ayk{padding-bottom:100px}.ayk span{flex-basis:calc(100% - 90px)}}
+@media(max-width:720px){.kapak{min-height:540px;display:flex;flex-direction:column;justify-content:space-between}.kapak h1{font-size:min(37vw,150px)}.kapak>img{right:-52px;bottom:20px;width:250px}.kalt{flex-direction:column;align-items:flex-start;max-width:46%}.kalt p{flex:none}}
+</style>
+<footer class="koyu ayk"><img src="img/mark.png" alt="" width="56" height="45"><span>Oyunun ötesinde</span><a href="https://www.youtube.com/@futvoraglobal">YouTube</a><a href="https://www.instagram.com/futvoraglobal">Instagram</a><a href="https://www.tiktok.com/@futvoraglobal">TikTok</a></footer>
+<nav class="alt" aria-label="Alt menü">
+<a href="#bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h3"/></svg>Bugün</a>
+<a href="#hikayeler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Hikâyeler</a>
+<a href="#takimim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/></svg>Takımım</a>
+</nav>
+<script>
+{
+const T=[['Galatasaray','#F2B21B','#B3202C'],['Fenerbahçe','#F4D31F','#1D3A7A'],['Beşiktaş','#F5F5F5','#15171B'],['Trabzonspor','#7A1F3D','#4FA3D9'],['Başakşehir','#F07A22','#1E2B4F'],['Samsunspor','#D3202F','#F5F5F5'],['Göztepe','#F4C51F','#C4222E'],['Milli takım','#F5F5F5','#D3202F']];
+const IMG={stadyum:['stadium','Gece ışıkları altında dolu bir stadyum çizimi'],top:['ballgrass','Çimlerin üzerinde futbol topu çizimi'],kupa:['trophy','Altın renkli kupa çizimi']};
+const $=i=>document.getElementById(i), S=$('sayfa');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const gor=(k,lazy)=>{const g=IMG[k];return g?`<img src="img/${g[0]}.webp" alt="${g[1]}"${lazy?' loading="lazy"':''}>`:''};
+let H=[],K=[],yok=false,kac=20,takim='';
+try{takim=localStorage.getItem('futvora-takim')||''}catch{}
+const TZ='Europe/Istanbul', gunK=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:TZ});
+const saat=d=>new Date(d).toLocaleTimeString('tr-TR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).replace(':','.');
+const tarih=d=>new Date(d).toLocaleDateString('tr-TR',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'});
+const gunAd=d=>{const g=gunK(d);return g===gunK(Date.now())?'Bugün':g===gunK(Date.now()-864e5)?'Dün':tarih(d)};
+const liste=(a,bas)=>{let s='',o=bas;for(const n of a){const g=gunAd(n.tarih);if(g!==o)s+=`<h3 class="gun">${g}</h3>`;o=g;s+=`<a class="hb" href="#haber-${E(n.id)}"><time datetime="${E(n.tarih)}">${saat(n.tarih)}</time><span><b>${E(n.baslik)}</b><i>${E(n.kategori)}</i></span></a>`}return s};
+const kartlar=a=>`<div class="kart">${a.map(h=>`<a href="#hikaye-${E(h.id)}">${gor(h.gorsel,1)}<b>${E(h.baslik)}</b><span>${E(h.spot)}</span></a>`).join('')}</div>`;
+const bos=m=>`<p class="bos">${m}</p>`;
+
+const ana=()=>{
+  const k=H.find(n=>n.kapakBaslik&&Date.now()-new Date(n.tarih)<1728e5)||K[0]; if(!k)return bos('İçerik şu an açılamadı. Biraz sonra yeniden dene.');
+  const hk=k===K[0]||!H.includes(k), diger=K.filter(h=>h!==k);
+  return `<section class="kapak"><h1>${E(k.kapakBaslik||k.baslik).replace(/\|/g,'<br>')}</h1><img src="img/ball.webp" alt=""><div class="kalt"><p>${E(k.spot)}</p><a class="dug" href="#${hk?'hikaye':'haber'}-${E(k.id)}">${hk?'Hikâyeyi oku':'Haberi oku'}</a></div></section>
+<section class="bol iki"><div><h2 class="dev">Bugün</h2><p style="margin-top:14px;color:#3A3F49">Günün futbol gündemi, saat saat.</p></div><div>${H.length?liste(H.slice(0,kac),'Bugün'):bos(yok?'Haberler şu an açılamadı. Biraz sonra yeniden dene.':'İlk haberler yolda. Beklerken aşağıdaki hikâyelere göz at.')}${H.length>kac?'<button class="dug" id="daha" style="margin-top:24px">Daha eski haberler</button>':''}</div></section>
+${diger[0]?`<section class="koyu hk">${gor(diger[0].gorsel,1)}<div><h2>${E(diger[0].baslik)}</h2><p>${E(diger[0].spot)}</p><a class="dug" href="#hikaye-${E(diger[0].id)}">Hikâyeyi oku</a></div></section>`:''}
+${diger[1]?`<section class="bol">${kartlar(diger.slice(1,3))}</section>`:''}`};
+
+const kaynak=n=>{const a=(n.kaynaklar||[]).filter(x=>/^https:\/\//.test(x.url));return a.length?`<div class="ky"><b>Kaynaklar</b><br>${a.map(x=>`<a href="${E(x.url)}">${E(x.ad)}</a>`).join('')}</div>`:''};
+const govde=m=>(m||[]).map(p=>p.startsWith('## ')?`<h2>${E(p.slice(3))}</h2>`:`<p>${E(p)}</p>`).join('');
+const haber=n=>`<article class="yz"><div class="bas"><h1>${E(n.baslik)}</h1><p class="sp">${E(n.spot)}</p><p class="ta">${E(n.kategori)}, ${tarih(n.tarih)}, ${saat(n.tarih)}</p></div><div class="bol"><div class="gv">${gor(n.gorsel)}${govde(n.metin)}${kaynak(n)}</div></div></article>
+<section class="bol" style="padding-top:0"><h2 class="dev" style="padding-bottom:10px;border-bottom:3px solid">Diğer haberler</h2>${liste(H.filter(x=>x!==n).slice(0,5))}</section>`;
+const ok=v=>v?'<svg viewBox="0 0 28 28" role="img" aria-label="Gol"><circle cx="14" cy="14" r="12" fill="#C9A55C"/><path d="M8.500 14.500l4 4 7-8" stroke="#0B0D10" stroke-width="3" fill="none"/></svg>':'<svg viewBox="0 0 28 28" role="img" aria-label="Kaçtı"><circle cx="14" cy="14" r="11" fill="none" stroke="#B4B9C2" stroke-width="2"/><path d="M9.500 9.500l9 9M18.500 9.500l-9 9" stroke="#B4B9C2" stroke-width="2.500"/></svg>';
+const hikaye=h=>{const s=K[(K.indexOf(h)+1)%K.length];return `<article class="yz"><div class="koyu hk">${gor(h.gorsel)}<div><h1>${E(h.baslik)}</h1><p style="font:600 clamp(23px,2.2vw,31px)/1.25 var(--b);color:var(--w)">${E(h.spot)}</p></div></div>
+<div class="bol"><div class="gv">${govde(h.metin)}</div></div>
+${h.sira?`<div class="koyu bol iki" style="align-items:flex-start"><div style="max-width:none;flex:1 1 min(380px,100%)"><p class="buyuk">${E(h.skor)}</p></div><div style="border:0;flex:1 1 min(420px,100%)"><h2 style="margin-bottom:14px;font:700 34px/1.1 var(--b)">${E(h.siraBaslik)}</h2><ol class="sr">${h.sira.map(x=>`<li>${ok(x[2])}<span><b>${E(x[0])}</b><small>${E(x[1])}</small></span><b>${E(x[3])}</b></li>`).join('')}</ol></div></div>`:''}
+<div class="bol"><div class="gv">${govde(h.son)}${kaynak(h)}</div></div></article>
+${s&&s!==h?`<section class="koyu bol"><p style="font-weight:600">Sıradaki hikâye</p><a href="#hikaye-${E(s.id)}" class="dev" style="display:block;margin-top:8px;font-size:clamp(52px,7vw,100px)">${E(s.baslik)}</a></section>`:''}`};
+const takimim=()=>{const a=H.filter(n=>(n.takimlar||[]).includes(takim));return `<section class="kapak" style="min-height:0;display:block"><h1 style="font-size:clamp(76px,14vw,200px)">Takımını seç</h1><p style="margin-top:20px;font:600 clamp(23px,2.2vw,31px)/1.2 var(--b)">Seçtiğin takımın haberleri burada toplanır.</p><div class="tl" role="group" aria-label="Takımlar">${T.map(t=>`<button data-t="${t[0]}" aria-pressed="${t[0]===takim}"><i style="background:linear-gradient(105deg,${t[1]} 50%,${t[2]} 50.3%)"></i><b>${t[0]}</b></button>`).join('')}</div></section>
+<section class="bol iki"><div style="flex-basis:400px"><h2 class="dev" style="font-size:clamp(56px,5.200vw,76px)">${takim?E(takim):'Haberler'}</h2></div><div>${!takim?bos('Önce yukarıdan bir takım seç.'):a.length?liste(a.slice(0,kac)):bos('Bu takım için henüz haber yok.')}</div></section>`};
+
+const ciz=(koru)=>{
+  const h=decodeURIComponent(location.hash.slice(1)), n=h.startsWith('haber-')&&H.find(x=>'haber-'+x.id===h), k=h.startsWith('hikaye-')&&K.find(x=>'hikaye-'+x.id===h);
+  const y=n?'bugun':k||h==='hikayeler'?'hikayeler':h==='takimim'?h:'bugun';
+  S.innerHTML=n?haber(n):k?hikaye(k):h==='hikayeler'?`<section class="bol"><h1 class="dev" style="font-size:clamp(72px,12vw,170px);margin-bottom:36px">Hikâyeler</h1>${kartlar(K)}</section>`:h==='takimim'?takimim():ana();
+  document.title=n||k?(n||k).baslik+' | FUTVORA':'FUTVORA';
+  for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  const t=T.find(x=>x[0]===takim);$('tka').textContent=t?t[0]:'Takımını seç';$('tkn').style.background=t?`linear-gradient(90deg,${t[1]} 50%,${t[2]} 50%)`:'#C9A55C';
+  if(!koru)scrollTo(0,0);
+};
+S.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='daha'){kac+=20;ciz(1)}
+  if(b.dataset.t){takim=takim===b.dataset.t?'':b.dataset.t;try{localStorage.setItem('futvora-takim',takim)}catch{}ciz(1);S.querySelector(`[data-t="${b.dataset.t}"]`)?.focus({preventScroll:true})}
+});
+addEventListener('hashchange',()=>{kac=20;ciz()});
+const al=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+Promise.allSettled([al('data/haberler.json'),al('data/hikayeler.json')]).then(([a,b])=>{
+  yok=a.status!=='fulfilled';H=(a.value||[]).sort((x,y)=>new Date(y.tarih)-new Date(x.tarih));K=b.value||[];ciz();
+});
+if('serviceWorker' in navigator&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
